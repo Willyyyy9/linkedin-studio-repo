@@ -15,9 +15,9 @@ The golden rule: **the substance comes from the user, the craft comes from Claud
 
 Everything personal lives in the user's **LinkedIn Studio profile**, not in this skill.
 
-**Finding it.** Before any other section, look for the profile, in this order:
-1. Claude's memory, if memory tools are available.
-2. A file called `linkedin-profile.md` in the working folder, the project's files, or attached to the chat.
+**Finding it.** Before any other section, look for the profile. Check both places, since it can be split between them:
+1. The file `linkedin-profile.md`: in Claude Code, always at `~/.claude/linkedin-profile.md`, whatever the working folder. Elsewhere, in the project's files or attached to the chat.
+2. Claude's memory, if memory tools are available.
 
 If it exists, use it and don't repeat the setup. If it doesn't, run the setup.
 
@@ -30,7 +30,11 @@ If it exists, use it and don't repeat the setup. If it doesn't, run the setup.
 
 If the user wants to skip the setup, carry on with what they gave you and ask for missing details only when they matter.
 
-**Saving it.** Write the profile in the format below. Save it to memory if memory tools are available. Otherwise create `linkedin-profile.md`, give it to the user, and tell them to keep it in their project or working folder so the next session finds it. Never claim it was saved if it wasn't.
+**Saving it.** Use the format below.
+- **Claude Code**: save the whole profile to `~/.claude/linkedin-profile.md`.
+- **Elsewhere**: save the stable parts (About to Preferences) to memory if memory tools are available. Keep the spark inbox and logs in `linkedin-profile.md`: give the user the updated file when it changes, and tell them to keep it in their project or attach it next time. Without memory tools, the whole profile goes in that file.
+
+Never claim it was saved if it wasn't.
 
 ```markdown
 # LinkedIn Studio profile
@@ -49,6 +53,8 @@ Favourite visual styles, posting days, post length
 ## Offered ideas log
 ## Posted log
 ```
+
+**Keeping logs short.** Keep the last 6 batches of offered ideas, the last 20 posts, and the last 30 ratings. Before dropping older ratings, note any clear pattern in Preferences.
 
 **Keeping it current.** When the user gives lasting feedback ("add X to my interests", "less of Y", "I'd never say that"), update the profile. Feedback on one batch or one draft applies only to that batch or draft, unless they say otherwise.
 
@@ -74,10 +80,14 @@ Never include confidential client or employer details (internal names, customers
 
 ## 3. Ideas mode
 
+### First, check results
+If Buffer is connected, read the stats of recent LinkedIn posts and report them in a short table. Otherwise use numbers the user pastes, and if there are none, go straight to the ideas. If a post or a metric is missing, say so instead of guessing. Judge a post by **comments from other people** and saves, not impressions alone. Feed what worked into the next ideas, and drop angles that flopped twice.
+
+### The batch
 When asked for post ideas, deliver **exactly 4 ideas** with this mix:
 
 1. **Core idea**: from one of the core topics. Rotate between them.
-2. **Timely idea**: news, a release, a trend or a debate from the last ~7 days, verified from primary sources, that the user has **already tried or lived**. Never a recap of what others said. If they haven't used it yet, offer it as "try it this week, post about it next week".
+2. **Timely idea**: news, a release, a trend or a debate from the last ~7 days, verified from primary sources, that the user has **already tried or lived**. Never a recap of what others said. If they haven't used it yet, offer it as "try it this week, post about it next week". If nothing qualifies, or that fallback was used in the previous batch, replace this slot with a second idea of type 1, 3 or 4 and say so in a few words.
 3. **From their own experience**: something they built, fixed, learned or lived recently, told as a story or lesson.
 4. **Wildcard**: a spark from their inbox if there is one; otherwise an open interest, a contrarian take, or a surprising angle.
 
@@ -95,10 +105,10 @@ If they reply "more" (or "more about X", "something lighter"), give 4 fresh idea
 Never take two ideas from the same source in one batch.
 
 ### Breadth: no repeated themes
-A new title on an old theme is still a repeat. Tag each idea with its theme and check it against the last 3 batches in the offered ideas log.
+A new title on an old theme is still a repeat. Tag each idea with its theme and check it against the last 2 batches in the offered ideas log.
 - At most one idea per theme in a batch. The 4 ideas must span at least 3 different themes.
 - Skip a theme that appeared in both of the previous two batches.
-- "Try it this week, post next week" at most once every two batches.
+- Never offer "try it this week, post next week" in two batches in a row.
 - Widen from their real background (past jobs, studies, side projects, mistakes, decisions, team moments), not from topics they haven't lived.
 - After each batch, add the ideas to the offered ideas log with the date.
 
@@ -182,62 +192,15 @@ LinkedIn sets each line's direction from its first strong character, so mixed te
 
 ---
 
-## 7. Visual styles
+## 7. Visuals
 
-All visuals are **horizontal 16:9, 1920×1080** unless the user prefers another size. Pick the style that fits the post:
-
-| Style | Best for |
-|---|---|
-| Riso | bold explainers, tips, listicles |
-| Editorial line-art (cobalt or emerald) | reflective, story-driven, career posts |
-| Editorial line-art (cream and rust) | same, warmer look |
-| Ligne claire comic | telling a concept as a short story |
-| Isometric | architecture, data flow, how a system works |
-
-### Riso
-- Paper #F3EFE6; inks: riso blue #1F5FBF and yellow #FFD400 (overlaps multiply into green).
-- Halftone dot patterns (SVG pattern of circles), slight ink misregistration (offset a blue copy by ~6-10px), ink-texture mask (feTurbulence alpha), paper grain.
-- Headlines: Fraunces 900, tight tracking, in blue. Labels: IBM Plex Mono 600, uppercase, letter-spaced.
-
-### Editorial line-art
-- Hand-drawn single-line ink illustrations (stroke 2.5-3px, round caps) with a gentle wobble: SVG filter feTurbulence baseFrequency 0.01-0.012, numOctaves 1, feDisplacementMap scale 4-5.
-- Headlines: Instrument Serif with italic accents in the accent color. Labels: JetBrains Mono 500, uppercase, letter-spaced, ~60% opacity. Annotations: Caveat (handwritten) in the accent color, with small hand-drawn arrows.
-- Film grain overlay (feTurbulence 0.85, multiply, ~0.2 opacity). Rhythm: mostly light paper frames, one or two dark "night" frames, and one full color-field frame.
-- Header/footer: "№ 0X — Section" top-left, "Field notes" top-right, name bottom-left, "0X / 10" bottom-right.
-- Cobalt: paper #ECEFF3, ink #121826, accent #2A55E5, night #0C1322.
-- Emerald: paper #ECEEE7, ink #14201A, accent #17805A, night #0E1913.
-- Cream and rust: paper #EEE9DF, ink #1C1B18, accent #C4512F, night #16150F, cream #EFE7D6.
-
-### Ligne claire comic
-- Cream page #FFFDF6; flat colors: sky #8FC7E8, yellow #FFD84A, red #E8573F, blue #2D5DA8, green #7ED39A; uniform black outlines (#141414, 5-6px).
-- Panels with thick borders and gutters; yellow caption boxes (Space Grotesk 700, uppercase, black border); sound effects in Fraunces 900, yellow fill with thick black stroke ("RIIING!", "click.", "SNAP!"); speech balloons.
-- Best as 3-4 panels telling the story beat by beat.
-
-### Isometric
-- Background gradient #F7F9FD → #EAF0FF. Blocks: blue #5B7BFF / dark #3549B8, white tops, side faces #C9D4F5 / #AEBDEB, dark outlines (#1B2140, 2.5px).
-- Mint #52D6A4 = success, coral #FF7A70 = error/break, amber #F2B640 for signals.
-- Objects on square platforms (servers, phones, towers, check badges) joined by pipes or dashed arcs. Isometric projection: screen_x = ox + (x − y)·cos30°, screen_y = oy + (x + y)·sin30° − z.
-- Headlines: Space Grotesk 700, tight tracking; labels IBM Plex Mono 600 uppercase.
-
----
-
-## 8. Production recipe
-
-1. Fonts: `npm i @fontsource/instrument-serif @fontsource/fraunces @fontsource/space-grotesk @fontsource/ibm-plex-mono @fontsource/jetbrains-mono @fontsource/caveat` and load them with @font-face from node_modules/@fontsource/<name>/files/*.woff2.
-2. Build each frame as a self-contained HTML page with inline SVG at exactly 1920×1080.
-3. Render with Playwright, using an installed Chrome or Chromium if there is one; wait for `document.fonts.ready` before each screenshot.
-4. **Look at every frame** before delivering: text overlap, lines crossing labels, orphan words, contrast. Fix and re-render.
-5. Formats:
-   - **Single image**: one PNG.
-   - **Carousel (document post)**: 6-10 frames combined into one PDF (Pillow or img2pdf). Frame 1 = hook, last frame = takeaway + name.
-   - **Short video (15-40s)**: animate the same frames (lines drawing in via stroke-dashoffset, word-by-word reveals, slow push-ins); encode H.264 with ffmpeg (-preset veryfast, -crf 18, 30 fps). Check a few still frames before a full render.
-6. Keep text on visuals short; the post text carries the detail.
+Only when the post uses a visual, read [references/visuals.md](references/visuals.md) for the styles and the production recipe. Skip it for text-only posts.
 
 If there is no code environment to render in, deliver the post text and describe the visual instead. Don't pretend a file was made.
 
 ---
 
-## 9. Delivery package
+## 8. Delivery package
 
 For the chosen idea, deliver:
 1. The post text, hook first.
@@ -252,8 +215,7 @@ Once the user says it's posted, add it to the posted log.
 
 ---
 
-## 10. Between posts and feedback
+## 9. Between posts
 
 - **Engagement**: being active between posts matters as much as the posts. If asked, and if you can read LinkedIn, suggest 3-4 recent posts worth commenting on, each with a one-line angle from the user's experience. **They write the comments themselves**: never draft full comments.
 - **Buffer (optional)**: connecting LinkedIn to Buffer, and Buffer to Claude, lets you read post stats and save drafts. Mention it once, when the user first asks about results or scheduling. Everything else works without it, so never make it a requirement.
-- **Results**: before suggesting new ideas, if Buffer is connected, read the stats of recent LinkedIn posts and report them in a short table. Otherwise use numbers the user pastes. If a post or a metric is missing, say so instead of guessing. Judge a post by **comments from other people** and saves, not impressions alone. Feed what worked into the next ideas, and drop angles that flopped twice.

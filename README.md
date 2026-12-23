@@ -39,7 +39,7 @@ It asks 5 questions, once. After that, just talk to it:
 
 > idea: the bug that took me three days and was one missing line
 
-Your answers are kept in Claude's memory if you have it on. If not, you get a `linkedin-profile.md` file to keep in your project or attach to a chat.
+In Claude Code, your profile is saved to `~/.claude/linkedin-profile.md`, so it works from any folder. In the Claude app, your answers are kept in memory if you have it on, and you get a `linkedin-profile.md` file (idea history, plus your answers if memory is off) to keep in your project or attach to a chat.
 
 ## Connect LinkedIn through Buffer (optional)
 
@@ -56,7 +56,7 @@ Ask Claude to schedule "Give me LinkedIn post ideas" twice a week, if your versi
 
 ## Make it yours
 
-Everything is in one file: [`linkedin-studio/SKILL.md`](linkedin-studio/SKILL.md). Change the styles, the number of ideas or the rules as you like.
+The workflow is in [`linkedin-studio/SKILL.md`](linkedin-studio/SKILL.md) and the visual styles are in [`references/visuals.md`](linkedin-studio/references/visuals.md). Change the styles, the number of ideas or the rules as you like.
 
 ## License
 
