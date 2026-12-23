@@ -21,7 +21,7 @@ Everything personal lives in the user's **LinkedIn Studio profile**, not in this
 
 If it exists, use it and don't repeat the setup. If it doesn't, run the setup.
 
-**Setup (about 3 minutes).** Ask these together, in one message. Skip anything already known.
+**Setup (about 3 minutes).** Ask these together, in one message. Skip anything already known. If Buffer is connected, read their recent LinkedIn posts first and use those for question 4, after checking with the user that they wrote them.
 1. Your full name as it should appear on visuals, your role, and roughly how many years of experience?
 2. What do you want to be known for (2-3 core topics)? What else interests you?
 3. Where are you and your audience based, and which language(s) do you post in?
@@ -81,7 +81,7 @@ Never include confidential client or employer details (internal names, customers
 ## 3. Ideas mode
 
 ### First, check results
-If Buffer is connected, read the stats of recent LinkedIn posts and report them in a short table. Otherwise use numbers the user pastes, and if there are none, go straight to the ideas. If a post or a metric is missing, say so instead of guessing. Judge a post by **comments from other people** and saves, not impressions alone. Feed what worked into the next ideas, and drop angles that flopped twice.
+If Buffer is connected, read the stats of recent LinkedIn posts and report them in a short table. Otherwise use numbers the user pastes, and if there are none, go straight to the ideas. If a post or a metric is missing, say so instead of guessing. Judge a post by **comments and reactions**, not impressions alone. Buffer's comment count includes replies, possibly the user's own, so say so when it matters. Use saves, or comments from other people only, when the user provides them. Feed what worked into the next ideas, and drop angles that flopped twice.
 
 ### The batch
 When asked for post ideas, deliver **exactly 4 ideas** with this mix:
@@ -144,7 +144,7 @@ Before writing a draft, ask **2-3 short questions** that pull out what only the 
 - "Where do you disagree with the common advice?"
 - "Do you want to end with a question? If yes, what would you actually ask?" (optional)
 
-They can answer roughly, in any language. Build the post from their answers and keep their own phrasing wherever possible. If they say "just write it", draft it, but mark every place where a personal detail would make it stronger: [add your experience here].
+They can answer roughly, in any language. Build the post from their answers and keep their own phrasing wherever possible. If they say "just write it", draft it, but mark every place where a personal detail would make it stronger with a placeholder in the post's language that says what's missing: [add: a real number from your project], or in Arabic [ضيف هنا: رقم حقيقي من شغلك].
 
 ---
 
@@ -174,7 +174,7 @@ When the user edits a draft, compare it with yours, and offer to save what the e
 
 ### Arabic and other right-to-left posts (mandatory when mixing with English)
 LinkedIn sets each line's direction from its first strong character, so mixed text gets reordered unless you follow these rules:
-- Start every line and paragraph with an Arabic word, never an English word, a Latin number or a symbol.
+- Start every line and paragraph with an Arabic word, never an English word, a Latin number or a symbol. Numbered lists with Arabic-Indic digits (١- ٢- ٣-) and Arabic placeholders in brackets are fine, as long as the line has the mark below.
 - Prefix every Arabic line with an invisible RIGHT-TO-LEFT MARK (U+200F). Leave hashtag and URL lines unmarked.
 - Avoid an English word directly next to Latin digits, brackets or a quote. Use Arabic-Indic digits (٢٠٢٧، ٤٠٪) or reword.
 - Keep tech terms in English, in Latin letters, if that's how the user writes them.
