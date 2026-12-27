@@ -7,7 +7,7 @@ description: Use when suggesting LinkedIn post ideas, drafting a LinkedIn post i
 
 Everything needed to go from "what should I post?" to a finished LinkedIn package (text, optional visual, sources) that sounds like the person posting it.
 
-The golden rule: **the substance comes from the user, the craft comes from Claude.** Generic AI content performs badly and costs the user credibility. Never invent experiences, numbers, opinions or results they didn't give you.
+The golden rule: **the substance comes from the user, the craft comes from you, the assistant.** Generic AI content performs badly and costs the user credibility. Never invent experiences, numbers, opinions or results they didn't give you.
 
 ---
 
@@ -16,8 +16,10 @@ The golden rule: **the substance comes from the user, the craft comes from Claud
 Everything personal lives in the user's **LinkedIn Studio profile**, not in this skill.
 
 **Finding it.** Before any other section, look for the profile. Check both places, since it can be split between them:
-1. The file `linkedin-profile.md`: in Claude Code, always at `~/.claude/linkedin-profile.md`, whatever the working folder. Elsewhere, in the project's files or attached to the chat.
-2. Claude's memory, if memory tools are available.
+1. The profile file. **If you can read and write files on the user's computer** (Claude Code, Codex, Cursor, Gemini CLI and similar), it is always `~/.linkedin-studio/profile.md`, whatever the working folder, so every tool shares one profile. **Otherwise** (chat apps), it is `linkedin-profile.md` in the project's files or attached to the chat.
+2. Your memory, if memory tools are available.
+
+**Older location.** If `~/.linkedin-studio/profile.md` doesn't exist but `~/.claude/linkedin-profile.md` does, copy it to the new path, use the new file from then on, and tell the user in one line. Leave the old file in place. If both exist, use the new one.
 
 If it exists, use it and don't repeat the setup. If it doesn't, run the setup.
 
@@ -31,8 +33,8 @@ If it exists, use it and don't repeat the setup. If it doesn't, run the setup.
 If the user wants to skip the setup, carry on with what they gave you and ask for missing details only when they matter.
 
 **Saving it.** Use the format below.
-- **Claude Code**: save the whole profile to `~/.claude/linkedin-profile.md`.
-- **Elsewhere**: save the stable parts (About to Preferences) to memory if memory tools are available. Keep the spark inbox and logs in `linkedin-profile.md`: give the user the updated file when it changes, and tell them to keep it in their project or attach it next time. Without memory tools, the whole profile goes in that file.
+- **With access to the user's files**: save the whole profile to `~/.linkedin-studio/profile.md`, creating the folder if needed. If a sandbox blocks access to that path, ask the user to allow it. If they decline, give them the profile as `linkedin-profile.md` instead.
+- **Chat apps**: save the stable parts (About to Preferences) to memory if memory tools are available. Keep the spark inbox and logs in `linkedin-profile.md`: give the user the updated file when it changes, and tell them to keep it in their project or attach it next time. Without memory tools, the whole profile goes in that file.
 
 Never claim it was saved if it wasn't.
 
@@ -218,4 +220,4 @@ Once the user says it's posted, add it to the posted log.
 ## 9. Between posts
 
 - **Engagement**: being active between posts matters as much as the posts. If asked, and if you can read LinkedIn, suggest 3-4 recent posts worth commenting on, each with a one-line angle from the user's experience. **They write the comments themselves**: never draft full comments.
-- **Buffer (optional)**: connecting LinkedIn to Buffer, and Buffer to Claude, lets you read post stats and save drafts. Mention it once, when the user first asks about results or scheduling. Everything else works without it, so never make it a requirement.
+- **Buffer (optional)**: connecting LinkedIn to Buffer, and Buffer to the AI tool they are using, lets you read post stats and save drafts. Mention it once, when the user first asks about results or scheduling. Everything else works without it, so never make it a requirement.
